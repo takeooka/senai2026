@@ -81,8 +81,8 @@ myproject/
 
 ### 2. DER — Diagrama Entidade-Relacionamento
 
-> ![Diagrama Entidade-Relacionamento]
 <img width="542" height="352" alt="Captura de tela 2026-12-02 153011" src="https://github.com/user-attachments/assets/fb685275-d226-4495-9475-fd98d9a917a3" />
+
 ---
 
 ### 3. Modelo Lógico / Relacional (Renderizado no GitHub)
