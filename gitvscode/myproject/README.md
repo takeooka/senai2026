@@ -126,8 +126,9 @@ erDiagram
 ```
 DER:
 
-<img width="1657" height="1069" alt="graph" src="https://github.com/user-attachments/assets/27b5af12-51d9-4b56-ab5e-8623a248b46c" />
+<img width="542" height="352" alt="Captura de tela 2026-12-02 153011" src="https://github.com/user-attachments/assets/fb685275-d226-4495-9475-fd98d9a917a3" />
 
+---
 
 Prototipagem:
 
