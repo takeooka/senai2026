@@ -15,6 +15,14 @@ CREATE TABLE IF NOT EXISTS produtos (
     criado_em TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
+CREATE TABLE IF NOT EXISTS usuarios (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nome VARCHAR(150) NOT NULL,
+    email VARCHAR(120) NOT NULL UNIQUE,
+    senha VARCHAR(200) NOT NULL,
+    isadmin BOOLEAN NOT NULL DEFAULT(false)
+);
+
 -- Insere alguns produtos de exemplo.
 INSERT INTO produtos (nome, descricao, preco) VALUES
 ('Teclado', 'Teclado USB', 89.90),
