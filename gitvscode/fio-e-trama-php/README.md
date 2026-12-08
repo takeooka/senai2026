@@ -313,4 +313,7 @@ Prototipagem:
 
 ## Autor
 
-Projeto desenvolvido para o curso do **SENAI** — _seu nome aqui_.
+Projeto desenvolvido para o curso do **SENAI** — grupo Azura.
+
+
+o site roda aqui: http://localhost/fio-e-trama-php/
