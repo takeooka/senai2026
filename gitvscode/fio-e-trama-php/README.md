@@ -1,4 +1,4 @@
-# Noiré — Loja de Moda
+# Noiré — Loja de Moda By Azura
 
 Site de moda com cadastro, login, lista de favoritos, **carrinho de compras e checkout**, desenvolvido em **PHP** com banco de dados **MySQL** (XAMPP).
 
@@ -16,7 +16,7 @@ Ao se cadastrar, o usuário consegue:
 ## Funcionalidades
 
 - Cadastro de usuário com validação (campos obrigatórios, e-mail válido, senha mínima de 6 caracteres, confirmação de senha e e-mail único)
-- Login e logout com sessão (`$_SESSION`)
+- Login e logout
 - Senha criptografada com `password_hash()` e conferida com `password_verify()`
 - Catálogo de produtos com filtro por categoria
 - Favoritar e desfavoritar peças (somente usuários logados)
@@ -33,7 +33,7 @@ Ao se cadastrar, o usuário consegue:
 ## Tecnologias
 
 - PHP 8 (PDO)
-- MySQL / MariaDB
+- MySQL
 - HTML5 e CSS3
 - XAMPP (Apache + MySQL)
 
@@ -42,10 +42,8 @@ Ao se cadastrar, o usuário consegue:
 1. Abra o **XAMPP Control Panel** e inicie o **Apache** e o **MySQL**.
 2. Copie a pasta do projeto para `C:\xampp\htdocs\`.
 3. Acesse `http://localhost/phpmyadmin`, vá na aba **Importar**, escolha o arquivo `banco.sql` e clique em **Importar**.
-   - Se você já tinha importado a versão antiga do banco, importe nesta ordem só os arquivos de atualização, que adicionam as tabelas novas sem apagar nada: primeiro o `atualizacao_carrinho.sql` e depois o `atualizacao_cupons.sql` e por fim o `atualizacao_avaliacoes.sql`.
 4. Abra no navegador: `http://localhost/fio-e-trama-php/`
 
-> Se o MySQL do seu XAMPP tiver senha, altere a variável `$senha` no arquivo `conexao.php`.
 
 ## Estrutura de pastas
 
@@ -133,7 +131,6 @@ fio-e-trama-php/
 
 ## 2. DER — Diagrama Entidade-Relacionamento
 
-> O diagrama abaixo é renderizado automaticamente pelo GitHub.
 
 ```mermaid
 erDiagram
@@ -585,19 +582,6 @@ ORDER BY total_favoritos DESC;
 
 ---
 
-## Observações de segurança
-
-- As senhas são gravadas com `password_hash()` (bcrypt) e nunca em texto puro.
-- Todas as consultas usam **prepared statements** (PDO), o que evita SQL Injection.
-- Toda saída de dados na tela usa `htmlspecialchars()`, o que evita XSS.
-- Páginas restritas (favoritos, carrinho, checkout e pedidos) exigem login, e cada usuário só vê os próprios pedidos.
-- Preços, desconto, frete e total são calculados no servidor; o navegador não envia valores de dinheiro.
-- O cupom é de **uso único**: é marcado como usado na mesma transação do pedido (`UPDATE ... WHERE usado = 0`), o que impede usá-lo duas vezes, mesmo com duas abas abertas.
-- Os comentários das avaliações são texto livre e sempre exibidos com `htmlspecialchars()`; editar ou excluir uma avaliação filtra pelo `usuario_id` da sessão, então ninguém altera a avaliação de outra pessoa.
-- A troca de senha exige a senha atual.
-- A finalização do pedido usa **transação**: ou grava tudo (pedido, itens e limpeza do carrinho), ou não grava nada.
-- O pagamento é **simulado**: nenhum dado de cartão é coletado ou armazenado.
-
 ## Autor
 
-Projeto desenvolvido para o curso do **SENAI** — _seu nome aqui_.
+Projeto desenvolvido para o curso do **SENAI** — grupo Azura
