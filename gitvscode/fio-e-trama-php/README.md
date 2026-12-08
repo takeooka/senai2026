@@ -298,6 +298,12 @@ GROUP BY u.id, u.nome;
 
 ---
 
+Prototipagem: 
+<img width="1892" height="866" alt="Captura de tela 2026-12-07 223007" src="https://github.com/user-attachments/assets/a977db22-0e6f-495f-a6e4-f89bd8702625" />
+<img width="1895" height="866" alt="Captura de tela 2026-12-07 223053" src="https://github.com/user-attachments/assets/af6b40f3-7861-412a-9794-ae18c9a1ad54" />
+
+
+
 ## Observações de segurança
 
 - As senhas são gravadas com `password_hash()` (algoritmo bcrypt) e nunca em texto puro.
