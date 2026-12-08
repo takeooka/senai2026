@@ -298,6 +298,13 @@ GROUP BY u.id, u.nome;
 
 ---
 
+prototipagem:
+
+<img width="1892" height="866" alt="Captura de tela 2026-12-07 223007" src="https://github.com/user-attachments/assets/69aeafd4-3cc1-4e91-9495-dc30d9eb02a6" />
+<img width="1895" height="866" alt="Captura de tela 2026-12-07 223053" src="https://github.com/user-attachments/assets/cfbe766f-c3cf-4462-aef0-faca9da865e5" />
+
+
+
 ## Observações de segurança
 
 - As senhas são gravadas com `password_hash()` (algoritmo bcrypt) e nunca em texto puro.
@@ -307,4 +314,4 @@ GROUP BY u.id, u.nome;
 
 ## Autor
 
-Projeto desenvolvido para o curso do **SENAI** — _seu nome aqui_.
+Projeto desenvolvido para o curso do **SENAI** — grupo Azura.
