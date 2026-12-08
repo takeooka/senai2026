@@ -1,8 +1,11 @@
 <?php
+require_once __DIR__ . '/funcoes.php';
+
 // Variáveis opcionais definidas em cada página, antes do include:
 $lateralRotulo = $lateralRotulo ?? 'Coleção 2026';
 $lateralTitulo = $lateralTitulo ?? 'Além da moda.';
 $lateralTexto  = $lateralTexto  ?? 'Uma casa de moda que une design, ousadia e tecnologia.';
+$qtdNoCarrinho = qtdCarrinho($pdo);
 ?>
 <!DOCTYPE html>
 <html lang="pt-BR">
@@ -14,6 +17,7 @@ $lateralTexto  = $lateralTexto  ?? 'Uma casa de moda que une design, ousadia e t
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Bodoni+Moda:opsz,wght@6..96,400;6..96,600;6..96,800&family=Italiana&family=Montserrat:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="carrinho.css">
 </head>
 <body>
 <div class="layout">
@@ -33,7 +37,9 @@ $lateralTexto  = $lateralTexto  ?? 'Uma casa de moda que une design, ousadia e t
       <a href="index.php#catalogo">Catálogo</a>
       <?php if (logado()): ?>
         <a href="favoritos.php">Minha lista</a>
-        <span class="ola">Olá, <?= h(explode(' ', $_SESSION['usuario_nome'])[0]) ?></span>
+        <a href="pedidos.php">Pedidos</a>
+        <a href="carrinho.php">Carrinho<?php if ($qtdNoCarrinho > 0): ?><span class="contador"><?= $qtdNoCarrinho ?></span><?php endif; ?></a>
+        <a href="perfil.php" class="ola">Olá, <?= h(explode(' ', $_SESSION['usuario_nome'])[0]) ?></a>
         <a href="logout.php">Sair</a>
       <?php else: ?>
         <a href="login.php">Entrar</a>

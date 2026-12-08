@@ -1,6 +1,9 @@
 <?php
 require 'conexao.php';
+require 'includes/funcoes.php';
 exigeLogin();
+
+$cupomUsuario = cupomDisponivel($pdo);
 
 $stmt = $pdo->prepare('
     SELECT p.* FROM produtos p
@@ -19,7 +22,7 @@ include 'includes/header.php';
   <section class="catalogo">
     <div class="catalogo-topo">
       <h2>Minha lista</h2>
-      <p class="cupom-linha">Cupom: <strong>BEMVINDO10</strong> &middot; 10% na primeira compra</p>
+      <?php if ($cupomUsuario): ?><p class="cupom-linha">Cupom disponível: <strong><?= h($cupomUsuario['codigo']) ?></strong> &middot; <?= (int)$cupomUsuario['percentual'] ?>% na primeira compra</p><?php endif; ?>
     </div>
 
     <?php if (count($produtos) === 0): ?>

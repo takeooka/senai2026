@@ -1,5 +1,6 @@
 <?php
 require 'conexao.php';
+require 'includes/funcoes.php';
 
 if (logado()) { header('Location: index.php'); exit; }
 
@@ -28,20 +29,32 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $erro = 'Este e-mail já tem cadastro. Entre na sua conta.';
         } else {
             $hash = password_hash($senha, PASSWORD_DEFAULT);
-            $stmt = $pdo->prepare('INSERT INTO usuarios (nome, email, senha) VALUES (?, ?, ?)');
-            $stmt->execute([$nome, $email, $hash]);
 
-            $_SESSION['usuario_id'] = $pdo->lastInsertId();
-            $_SESSION['usuario_nome'] = $nome;
-            header('Location: index.php');
-            exit;
+            try {
+                // conta + cupom são gravados juntos: ou os dois, ou nenhum
+                $pdo->beginTransaction();
+                $stmt = $pdo->prepare('INSERT INTO usuarios (nome, email, senha) VALUES (?, ?, ?)');
+                $stmt->execute([$nome, $email, $hash]);
+                $novoId = $pdo->lastInsertId();
+
+                criarCupomBoasVindas($pdo, $novoId);   // cupom de 10% na primeira compra
+                $pdo->commit();
+
+                $_SESSION['usuario_id'] = $novoId;
+                $_SESSION['usuario_nome'] = $nome;
+                header('Location: index.php');
+                exit;
+            } catch (Exception $e) {
+                if ($pdo->inTransaction()) $pdo->rollBack();
+                $erro = 'Não foi possível criar a conta. Confira se importou o atualizacao_cupons.sql e tente de novo.';
+            }
         }
     }
 }
 
 $lateralRotulo = 'Cadastro';
 $lateralTitulo = 'Faça parte.';
-$lateralTexto  = 'Salve suas peças favoritas, ganhe 10% de desconto e tenha sua conta em qualquer lugar.';
+$lateralTexto  = 'Salve suas peças favoritas, compre com 10% de desconto na primeira vez e tenha sua conta em qualquer lugar.';
 include 'includes/header.php';
 ?>
 <main class="pagina-form">

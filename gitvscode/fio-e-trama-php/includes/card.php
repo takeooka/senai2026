@@ -1,17 +1,10 @@
 <?php
 // Espera: $p (produto), $favorito (bool), $voltar (página de retorno)
-$img = null;
-foreach (['jpg', 'jpeg', 'png', 'webp'] as $ext) {
-    if (file_exists(__DIR__ . "/../img/produtos/{$p['id']}.$ext")) { $img = "img/produtos/{$p['id']}.$ext"; break; }
-}
+$resumo = resumoAvaliacoes($pdo)[$p['id']] ?? null;
 ?>
 <article class="peca">
   <div class="peca-foto">
-    <?php if ($img): ?>
-      <img src="<?= h($img) ?>" alt="<?= h($p['nome']) ?>">
-    <?php else: ?>
-      <span class="peca-emoji"><?= h($p['emoji']) ?></span>
-    <?php endif; ?>
+    <a class="peca-link" href="produto.php?id=<?= (int)$p['id'] ?>" aria-label="Ver <?= h($p['nome']) ?>"><?= fotoProduto($p) ?></a>
 
     <?php if (logado()): ?>
       <form method="post" action="favoritar.php">
@@ -25,9 +18,15 @@ foreach (['jpg', 'jpeg', 'png', 'webp'] as $ext) {
       <a class="coracao" href="cadastro.php?aviso=1" title="Cadastre-se para salvar na sua lista">♡</a>
     <?php endif; ?>
   </div>
-  <h3><?= h($p['nome']) ?></h3>
+  <h3><a href="produto.php?id=<?= (int)$p['id'] ?>"><?= h($p['nome']) ?></a></h3>
   <div class="peca-info">
     <span><?= h($p['categoria']) ?></span>
-    <strong>R$ <?= number_format($p['preco'], 2, ',', '.') ?></strong>
+    <strong><?= dinheiro($p['preco']) ?></strong>
   </div>
+  <?php if ($resumo): ?>
+    <div class="peca-nota">
+      <span class="estrelas"><?= estrelas($resumo['media']) ?></span>
+      <small><?= number_format($resumo['media'], 1, ',', '') ?> (<?= (int)$resumo['total'] ?>)</small>
+    </div>
+  <?php endif; ?>
 </article>

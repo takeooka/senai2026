@@ -25,6 +25,81 @@ CREATE TABLE IF NOT EXISTS favoritos (
   FOREIGN KEY (produto_id) REFERENCES produtos(id) ON DELETE CASCADE
 );
 
+-- Carrinho de compras (um item por usuário + produto + tamanho)
+CREATE TABLE IF NOT EXISTS carrinho (
+  usuario_id INT NOT NULL,
+  produto_id INT NOT NULL,
+  tamanho VARCHAR(10) NOT NULL,
+  quantidade INT NOT NULL DEFAULT 1,
+  PRIMARY KEY (usuario_id, produto_id, tamanho),
+  FOREIGN KEY (usuario_id) REFERENCES usuarios(id) ON DELETE CASCADE,
+  FOREIGN KEY (produto_id) REFERENCES produtos(id) ON DELETE CASCADE
+);
+
+-- Pedidos finalizados no checkout
+CREATE TABLE IF NOT EXISTS pedidos (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  usuario_id INT NOT NULL,
+  subtotal DECIMAL(10,2) NOT NULL,
+  frete DECIMAL(10,2) NOT NULL DEFAULT 0,
+  desconto DECIMAL(10,2) NOT NULL DEFAULT 0,
+  total DECIMAL(10,2) NOT NULL,
+  cupom VARCHAR(30) NULL,
+  forma_pagamento VARCHAR(20) NOT NULL,
+  cep CHAR(8) NOT NULL,
+  rua VARCHAR(150) NOT NULL,
+  numero VARCHAR(10) NOT NULL,
+  complemento VARCHAR(80) NULL,
+  bairro VARCHAR(80) NOT NULL,
+  cidade VARCHAR(80) NOT NULL,
+  estado CHAR(2) NOT NULL,
+  status VARCHAR(20) NOT NULL DEFAULT 'Confirmado',
+  criado_em TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (usuario_id) REFERENCES usuarios(id)
+);
+
+-- Itens de cada pedido (guarda nome e preço da hora da compra)
+CREATE TABLE IF NOT EXISTS pedido_itens (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  pedido_id INT NOT NULL,
+  produto_id INT NOT NULL,
+  nome_produto VARCHAR(100) NOT NULL,
+  tamanho VARCHAR(10) NOT NULL,
+  quantidade INT NOT NULL,
+  preco_unitario DECIMAL(10,2) NOT NULL,
+  FOREIGN KEY (pedido_id) REFERENCES pedidos(id) ON DELETE CASCADE,
+  FOREIGN KEY (produto_id) REFERENCES produtos(id)
+);
+
+-- Cupons de desconto de cada usuário (uso único)
+CREATE TABLE IF NOT EXISTS cupons (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  usuario_id INT NOT NULL,
+  codigo VARCHAR(30) NOT NULL,
+  percentual DECIMAL(5,2) NOT NULL DEFAULT 10.00,
+  usado TINYINT(1) NOT NULL DEFAULT 0,
+  criado_em TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  usado_em DATETIME NULL,
+  pedido_id INT NULL,
+  UNIQUE KEY (usuario_id, codigo),
+  FOREIGN KEY (usuario_id) REFERENCES usuarios(id) ON DELETE CASCADE,
+  FOREIGN KEY (pedido_id) REFERENCES pedidos(id) ON DELETE SET NULL
+);
+
+-- Avaliações: cada usuário avalia cada produto uma vez (pode editar depois)
+CREATE TABLE IF NOT EXISTS avaliacoes (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  usuario_id INT NOT NULL,
+  produto_id INT NOT NULL,
+  nota TINYINT NOT NULL,
+  comentario VARCHAR(500) NULL,
+  avaliado_em TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  UNIQUE KEY (usuario_id, produto_id),
+  CONSTRAINT chk_nota CHECK (nota BETWEEN 1 AND 5),
+  FOREIGN KEY (usuario_id) REFERENCES usuarios(id) ON DELETE CASCADE,
+  FOREIGN KEY (produto_id) REFERENCES produtos(id) ON DELETE CASCADE
+);
+
 INSERT INTO produtos (nome, categoria, preco, emoji) VALUES
 ('Vestido Floral Midi', 'Vestidos', 189.90, '👗'),
 ('Vestido Preto Clássico', 'Vestidos', 229.90, '👗'),

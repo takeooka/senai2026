@@ -1,5 +1,6 @@
 <?php
 require 'conexao.php';
+require 'includes/funcoes.php';
 
 $categoria = $_GET['categoria'] ?? 'Todos';
 $categorias = $pdo->query('SELECT DISTINCT categoria FROM produtos ORDER BY categoria')->fetchAll(PDO::FETCH_COLUMN);
@@ -24,6 +25,8 @@ $hero = null;
 foreach (['jpg', 'jpeg', 'png', 'webp'] as $ext) {
     if (file_exists(__DIR__ . "/img/hero.$ext")) { $hero = "img/hero.$ext"; break; }
 }
+
+$cupomUsuario = cupomDisponivel($pdo);   // cupom ainda não usado (ou null)
 
 $classeConteudo = 'com-hero';   // deixa o menu por cima da foto
 $lateralRotulo = 'Coleção 2026';
@@ -63,12 +66,16 @@ include 'includes/header.php';
         <h3>Ter sua conta</h3>
         <p>Entre com e-mail e senha e continue de onde parou.</p>
       </div>
+      <div>
+        <h3>Comprar com facilidade</h3>
+        <p>Use o carrinho, finalize no checkout e acompanhe todos os seus pedidos.</p>
+      </div>
     </div>
     <a class="botao" href="cadastro.php">Criar minha conta</a>
   </section>
-  <?php else: ?>
+  <?php elseif ($cupomUsuario): ?>
   <section class="vantagens vantagens-logado">
-    <p>Seu cupom de boas-vindas: <strong>BEMVINDO10</strong> &nbsp;&middot;&nbsp; 10% na primeira compra</p>
+    <p>Seu cupom de boas-vindas: <strong><?= h($cupomUsuario['codigo']) ?></strong> &nbsp;&middot;&nbsp; <?= (int)$cupomUsuario['percentual'] ?>% na primeira compra, aplicado automaticamente no checkout</p>
   </section>
   <?php endif; ?>
 
