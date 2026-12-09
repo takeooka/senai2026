@@ -129,7 +129,7 @@ fio-e-trama-php/
 
 ## 2. DER — Diagrama Entidade-Relacionamento
 
-<img width="4004" height="3103" alt="DER_Chen_fio_e_trama_dark" src="https://github.com/user-attachments/assets/972f884a-4080-4c9e-b561-a764940ac632" />
+<img width="2195" height="1756" alt="DER_Chen_noire" src="https://github.com/user-attachments/assets/6687672d-f22c-4116-8f30-f6031bb89b9b" />
 
 
 ### Modelo lógico (resumo)
