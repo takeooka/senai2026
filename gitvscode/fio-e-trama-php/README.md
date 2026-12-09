@@ -79,51 +79,7 @@ fio-e-trama-php/
 
 ## 1. MER — Modelo Entidade-Relacionamento (conceitual)
 
-### Entidades e atributos
-
-**USUÁRIO**: id (identificador), nome, email (único), senha (criptografada), criado_em
-
-**PRODUTO**: id (identificador), nome, categoria, preco, emoji
-
-**PEDIDO**: id (identificador), subtotal, frete, desconto, total, cupom, forma_pagamento, endereço de entrega (cep, rua, numero, complemento, bairro, cidade, estado), status, criado_em
-
-**CUPOM**: id (identificador), codigo, percentual, usado, criado_em, usado_em
-
-**AVALIAÇÃO**: id (identificador), nota (1 a 5), comentario, avaliado_em
-
-### Relacionamentos
-
-| Relacionamento | Entidades | Cardinalidade | Como vira tabela |
-|---|---|---|---|
-| **Favorita** | Usuário — Produto | N:N (0,N) — (0,N) | Tabela associativa `favoritos` |
-| **Coloca no carrinho** | Usuário — Produto | N:N (0,N) — (0,N) | Tabela associativa `carrinho` (com atributos `tamanho` e `quantidade`) |
-| **Realiza** | Usuário — Pedido | 1:N (1,1) — (0,N) | Chave estrangeira `usuario_id` em `pedidos` |
-| **Contém** | Pedido — Produto | N:N (1,N) — (0,N) | Tabela associativa `pedido_itens` (com `tamanho`, `quantidade` e `preco_unitario`) |
-| **Recebe** | Usuário — Cupom | 1:N (1,1) — (0,N) | Chave estrangeira `usuario_id` em `cupons` |
-| **Usa** | Pedido — Cupom | 1:1 (0,1) — (0,1) | Chave estrangeira `pedido_id` em `cupons` (preenchida quando o cupom é usado) |
-| **Avalia** | Usuário — Produto | N:N (0,N) — (0,N) | Tabela associativa `avaliacoes` (com `nota`, `comentario` e `avaliado_em`) |
-
-### Regras de negócio
-
-- O e-mail do usuário deve ser único.
-- A senha nunca é armazenada em texto puro.
-- Um usuário não pode favoritar o mesmo produto duas vezes.
-- Somente usuários logados podem favoritar, usar o carrinho e comprar.
-- O mesmo produto em tamanhos diferentes ocupa linhas diferentes no carrinho; no mesmo tamanho, a quantidade é somada (máximo de 10).
-- O tamanho aceito depende da categoria (roupas: P, M, G, GG; calças: 36 a 44; acessórios: Único).
-- Frete de R$ 19,90, grátis em compras a partir de R$ 300,00.
-- Todo novo usuário recebe automaticamente o cupom `BEMVINDO10` (10% de desconto), gravado junto com o cadastro.
-- O cupom é de **uso único**: ao finalizar o pedido ele é marcado como usado e não pode ser reaproveitado.
-- O cupom é aplicado automaticamente no checkout, mas o usuário pode optar por não usá-lo naquela compra.
-- As avaliações são públicas (qualquer visitante lê), mas somente usuários logados podem avaliar.
-- Cada usuário avalia cada produto uma única vez; avaliar de novo edita a avaliação anterior.
-- A nota deve estar entre 1 e 5 e o comentário é opcional (até 500 caracteres).
-- Cada usuário só pode editar ou excluir a própria avaliação.
-- Nas avaliações públicas o sobrenome aparece abreviado (ex.: "Maria S.").
-- Os valores do pedido são sempre calculados no servidor, a partir dos preços do banco.
-- O item do pedido guarda o nome e o preço da hora da compra, para o histórico não mudar se o produto for alterado.
-- Ao finalizar o pedido, o carrinho do usuário é esvaziado.
-- Um usuário que já fez pedidos, ou um produto que já foi vendido, não pode ser excluído (preserva o histórico).
+<img width="2350" height="1325" alt="MER_tabelas" src="https://github.com/user-attachments/assets/788e806d-1a91-4f35-82d0-94d105716e7a" />
 
 ---
 
