@@ -129,7 +129,7 @@ fio-e-trama-php/
 
 ## 2. DER — Diagrama Entidade-Relacionamento
 
-<img width="3919" height="3060" alt="DER_Chen_fio_e_trama" src="https://github.com/user-attachments/assets/ab7a577c-2607-4790-b442-a54612ca686f" /># Noiré — Loja de Moda By Azura
+<img width="3919" height="3060" alt="DER_Chen_fio_e_trama" src="https://github.com/user-attachments/assets/ab7a577c-2607-4790-b442-a54612ca686f" />
 
 
 ### Modelo lógico (resumo)
