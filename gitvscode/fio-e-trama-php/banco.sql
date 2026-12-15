@@ -86,7 +86,7 @@ CREATE TABLE IF NOT EXISTS cupons (
   FOREIGN KEY (pedido_id) REFERENCES pedidos(id) ON DELETE SET NULL
 );
 
--- Avaliações: cada usuário avalia cada produto uma vez (pode editar depois)
+-- Avaliações: cada usuário avalia cada produto uma vez
 CREATE TABLE IF NOT EXISTS avaliacoes (
   id INT AUTO_INCREMENT PRIMARY KEY,
   usuario_id INT NOT NULL,
