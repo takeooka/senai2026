@@ -79,14 +79,13 @@ fio-e-trama-php/
 
 ## 1. MER — Modelo Entidade-Relacionamento (conceitual)
 
-<img width="2350" height="1325" alt="MER_tabelas" src="https://github.com/user-attachments/assets/788e806d-1a91-4f35-82d0-94d105716e7a" />
+<img width="1984" height="1027" alt="1 (1)" src="https://github.com/user-attachments/assets/e8fc2d67-9420-427d-b9a5-be5722a72d75" />
 
 ---
 
 ## 2. DER — Diagrama Entidade-Relacionamento
 
-<img width="1984" height="1027" alt="1 (1)" src="https://github.com/user-attachments/assets/e8fc2d67-9420-427d-b9a5-be5722a72d75" />
-
+<img width="1344" height="756" alt="DER" src="https://github.com/user-attachments/assets/9fb0c0ad-a4a8-41b8-bf50-adfd8d905065" />
 
 ### Modelo lógico (resumo)
 
