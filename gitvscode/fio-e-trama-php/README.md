@@ -79,7 +79,8 @@ fio-e-trama-php/
 
 ## 1. MER — Modelo Entidade-Relacionamento (conceitual)
 
-<img width="1984" height="1027" alt="1 (1)" src="https://github.com/user-attachments/assets/e8fc2d67-9420-427d-b9a5-be5722a72d75" />
+<img width="614" height="317" alt="Captura de tela 2026-12-15 163105" src="https://github.com/user-attachments/assets/d8f32339-e32b-4f04-a6cd-de1726dbafa4" />
+
 
 ---
 
