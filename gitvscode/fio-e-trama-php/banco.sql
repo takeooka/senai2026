@@ -6,7 +6,9 @@ CREATE TABLE IF NOT EXISTS usuarios (
   nome VARCHAR(100) NOT NULL,
   email VARCHAR(150) NOT NULL UNIQUE,
   senha VARCHAR(255) NOT NULL,
-  criado_em TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+  criado_em TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+
+  CONSTRAINT uq_usuarios_email UNIQUE (email)
 );
 
 CREATE TABLE IF NOT EXISTS produtos (
@@ -14,7 +16,9 @@ CREATE TABLE IF NOT EXISTS produtos (
   nome VARCHAR(100) NOT NULL,
   categoria VARCHAR(50) NOT NULL,
   preco DECIMAL(10,2) NOT NULL,
-  emoji VARCHAR(10) NOT NULL
+  emoji VARCHAR(10) NOT NULL,
+
+  CONSTRAINT uq_produtos_nome UNIQUE (nome)
 );
 
 CREATE TABLE IF NOT EXISTS favoritos (
@@ -22,7 +26,19 @@ CREATE TABLE IF NOT EXISTS favoritos (
   produto_id INT NOT NULL,
   PRIMARY KEY (usuario_id, produto_id),
   FOREIGN KEY (usuario_id) REFERENCES usuarios(id) ON DELETE CASCADE,
-  FOREIGN KEY (produto_id) REFERENCES produtos(id) ON DELETE CASCADE
+  FOREIGN KEY (produto_id) REFERENCES produtos(id) ON DELETE CASCADE,
+
+  PRIMARY KEY (usuario_id, produto_id),
+
+CONSTRAINT fk_favoritos_usuario
+    FOREIGN KEY (usuario_id)
+    REFERENCES usuarios(id)
+    ON DELETE CASCADE,
+
+CONSTRAINT fk_favoritos_produto
+    FOREIGN KEY (produto_id)
+    REFERENCES produtos(id)
+    ON DELETE CASCADE
 );
 
 -- Carrinho de compras (um item por usuário + produto + tamanho)
@@ -33,7 +49,19 @@ CREATE TABLE IF NOT EXISTS carrinho (
   quantidade INT NOT NULL DEFAULT 1,
   PRIMARY KEY (usuario_id, produto_id, tamanho),
   FOREIGN KEY (usuario_id) REFERENCES usuarios(id) ON DELETE CASCADE,
-  FOREIGN KEY (produto_id) REFERENCES produtos(id) ON DELETE CASCADE
+  FOREIGN KEY (produto_id) REFERENCES produtos(id) ON DELETE CASCADE,
+
+  PRIMARY KEY (usuario_id, produto_id, tamanho),
+
+CONSTRAINT fk_carrinho_usuario
+    FOREIGN KEY (usuario_id)
+    REFERENCES usuarios(id)
+    ON DELETE CASCADE,
+
+CONSTRAINT fk_carrinho_produto
+    FOREIGN KEY (produto_id)
+    REFERENCES produtos(id)
+    ON DELETE CASCADE
 );
 
 -- Pedidos finalizados no checkout
@@ -55,7 +83,11 @@ CREATE TABLE IF NOT EXISTS pedidos (
   estado CHAR(2) NOT NULL,
   status VARCHAR(20) NOT NULL DEFAULT 'Confirmado',
   criado_em TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-  FOREIGN KEY (usuario_id) REFERENCES usuarios(id)
+  FOREIGN KEY (usuario_id) REFERENCES usuarios(id),
+
+  CONSTRAINT fk_pedidos_usuario
+    FOREIGN KEY (usuario_id)
+    REFERENCES usuarios(id)
 );
 
 -- Itens de cada pedido (guarda nome e preço da hora da compra)
@@ -68,7 +100,16 @@ CREATE TABLE IF NOT EXISTS pedido_itens (
   quantidade INT NOT NULL,
   preco_unitario DECIMAL(10,2) NOT NULL,
   FOREIGN KEY (pedido_id) REFERENCES pedidos(id) ON DELETE CASCADE,
-  FOREIGN KEY (produto_id) REFERENCES produtos(id)
+  FOREIGN KEY (produto_id) REFERENCES produtos(id),
+
+  CONSTRAINT fk_pedido_itens_pedido
+    FOREIGN KEY (pedido_id)
+    REFERENCES pedidos(id)
+    ON DELETE CASCADE,
+
+CONSTRAINT fk_pedido_itens_produto
+    FOREIGN KEY (produto_id)
+    REFERENCES produtos(id)
 );
 
 -- Cupons de desconto de cada usuário (uso único)
@@ -83,7 +124,20 @@ CREATE TABLE IF NOT EXISTS cupons (
   pedido_id INT NULL,
   UNIQUE KEY (usuario_id, codigo),
   FOREIGN KEY (usuario_id) REFERENCES usuarios(id) ON DELETE CASCADE,
-  FOREIGN KEY (pedido_id) REFERENCES pedidos(id) ON DELETE SET NULL
+  FOREIGN KEY (pedido_id) REFERENCES pedidos(id) ON DELETE SET NULL,
+
+  CONSTRAINT uq_cupons_usuario_codigo
+    UNIQUE (usuario_id, codigo),
+
+CONSTRAINT fk_cupons_usuario
+    FOREIGN KEY (usuario_id)
+    REFERENCES usuarios(id)
+    ON DELETE CASCADE,
+
+CONSTRAINT fk_cupons_pedido
+    FOREIGN KEY (pedido_id)
+    REFERENCES pedidos(id)
+    ON DELETE SET NULL
 );
 
 -- Avaliações: cada usuário avalia cada produto uma vez
@@ -97,7 +151,23 @@ CREATE TABLE IF NOT EXISTS avaliacoes (
   UNIQUE KEY (usuario_id, produto_id),
   CONSTRAINT chk_nota CHECK (nota BETWEEN 1 AND 5),
   FOREIGN KEY (usuario_id) REFERENCES usuarios(id) ON DELETE CASCADE,
-  FOREIGN KEY (produto_id) REFERENCES produtos(id) ON DELETE CASCADE
+  FOREIGN KEY (produto_id) REFERENCES produtos(id) ON DELETE CASCADE,
+
+  CONSTRAINT uq_avaliacoes_usuario_produto
+    UNIQUE (usuario_id, produto_id),
+
+CONSTRAINT chk_avaliacoes_nota
+    CHECK (nota BETWEEN 1 AND 5),
+
+CONSTRAINT fk_avaliacoes_usuario
+    FOREIGN KEY (usuario_id)
+    REFERENCES usuarios(id)
+    ON DELETE CASCADE,
+
+CONSTRAINT fk_avaliacoes_produto
+    FOREIGN KEY (produto_id)
+    REFERENCES produtos(id)
+    ON DELETE CASCADE
 );
 
 INSERT INTO produtos (nome, categoria, preco, emoji) VALUES
